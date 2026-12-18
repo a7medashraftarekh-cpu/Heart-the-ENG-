@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قلب المهندس</title>
+<meta name="claude:search" content="صفحة ويب سينمائية بخلفية داكنة ضبابية: لوحة كود زجاجية بتتكتب سطر سطر، وقلب بيترسم بخطوط نيون حمرا مع شرايينه، وبعدين بيتملي أحمر ويدق. في الآخر بتظهر جملة مكتوبة بطريقة كود تحت القلب. شبه فيديوهات القلب المرسوم بالكود على تيك توك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --bg-a:#0a0912; --bg-b:#1d1736; --glow-teal:rgba(70,150,160,.35);
+  --glass:rgba(150,40,55,.16); --glass-line:rgba(255,130,130,.28);
+  --ink:#f6e8ee; --heart:#ff5a3c;
+  --k:#ff6b8b; --v:#f2e9ee; --p:#cfc3ca; --c:#ffffff; --f:#4fc3f7; --s:#ffd479;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg-a:#0a0912; --bg-b:#1d1736; --glow-teal:rgba(70,150,160,.35);
+    --glass:rgba(150,40,55,.16); --glass-line:rgba(255,130,130,.28);
+    --ink:#f6e8ee; --heart:#ff5a3c;
+  }
+}
+:root[data-theme="dark"]{
+  --bg-a:#0a0912; --bg-b:#1d1736; --glow-teal:rgba(70,150,160,.35);
+  --glass:rgba(150,40,55,.16); --glass-line:rgba(255,130,130,.28);
+  --ink:#f6e8ee; --heart:#ff5a3c;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;height:100%;overflow-x:hidden;color:var(--ink);
+  background-color:var(--bg-a);
+  background-image:
+    radial-gradient(ellipse 38% 45% at 82% 55%, var(--glow-teal), transparent 70%),
+    radial-gradient(ellipse 60% 55% at 35% 30%, rgba(120,100,190,.38), transparent 70%),
+    linear-gradient(160deg, var(--bg-b), var(--bg-a) 70%);
+  font-family:'Amiri','Noto Naskh Arabic','Segoe UI',Tahoma,serif;
+  display:flex;align-items:center;justify-content:center;
+}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.55));}
+.stage{
+  position:relative;z-index:1;width:100%;max-width:980px;padding:24px 20px 56px;
+  display:grid;grid-template-columns:auto auto;gap:56px;align-items:center;justify-content:center;
+}
+/* code panel */
+.panel{
+  direction:ltr;text-align:left;justify-self:end;
+  width:min(380px,100%);min-height:250px;padding:16px 18px;border-radius:12px;
+  background:var(--glass);border:1px solid var(--glass-line);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 10px 40px rgba(0,0,0,.35), inset 0 0 30px rgba(255,80,80,.05);
+  font-family:'Fira Code',ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.75;
+}
+.line{white-space:pre-wrap;word-break:break-word;min-height:1.75em}
+.m{color:#8d8394;font-style:italic}
+.k{color:var(--k)}.v{color:var(--v)}.p{color:var(--p)}.c{color:var(--c)}.f{color:var(--f)}
+.s{color:var(--s)}
+.s.ar{unicode-bidi:isolate}
+.cur{display:inline-block;width:.6em;height:1.15em;vertical-align:text-bottom;margin-left:1px;
+  background:#ff3a4a;box-shadow:0 0 8px #ff3a4a;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* heart */
+.hcol{display:flex;flex-direction:column;align-items:center;justify-self:start;min-width:0}
+.heartbox{width:min(270px,62vw);aspect-ratio:220/230;
+  filter:drop-shadow(0 0 5px rgba(255,90,60,.7));transition:filter 1.2s ease}
+.heartbox.filled{filter:drop-shadow(0 0 20px rgba(255,45,35,.8))}
+.heartbox.beat{animation:beat 1.15s ease-in-out infinite;transform-origin:50% 70%}
+@keyframes beat{
+  0%,100%{transform:scale(1)}
+  14%{transform:scale(1.08)}
+  28%{transform:scale(1)}
+  42%{transform:scale(1.06)}
+  70%{transform:scale(1)}
+}
+svg{display:block;width:100%;height:100%;overflow:visible}
+.ln{fill:none;stroke:var(--heart);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1}
+.ln.go{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s ease-in-out}
+.ln.inner{transition:stroke-dashoffset 1.6s ease-in-out,opacity .8s ease}
+.filled .ln.inner{opacity:0}
+#body{fill:url(#g);fill-opacity:0;transition:fill-opacity 1.2s ease}
+.filled #body{fill-opacity:1}
+/* sentence */
+.say{
+  direction:rtl;margin-top:26px;max-width:min(440px,88vw);text-align:center;
+  font-size:clamp(24px,5.2vw,34px);line-height:1.55;font-weight:400;
+  color:#ffe9ee;text-shadow:0 0 10px rgba(255,150,170,.85),0 0 26px rgba(255,70,100,.55);
+  min-height:2.4em;
+}
+.say span{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(8px);
+  transition:opacity .9s ease,filter .9s ease,transform .9s ease;margin:0 .16em}
+.say.show span{opacity:1;filter:none;transform:none}
+.replay{
+  position:fixed;z-index:2;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);
+  background:transparent;border:1px solid var(--glass-line);color:var(--ink);opacity:.55;
+  font:inherit;font-size:16px;padding:5px 16px;border-radius:999px;cursor:pointer;
+}
+.replay:hover{opacity:.95}
+@media (max-width:760px){
+  .stage{grid-template-columns:1fr;gap:26px;padding-top:28px;justify-items:center}
+  .panel{justify-self:center;min-height:230px;font-size:12.5px}
+  .hcol{justify-self:center}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="panel" id="panel" aria-label="الكود"></section>
+  <section class="hcol">
+    <div class="heartbox" id="hb">
+      <svg viewBox="0 0 220 230" aria-hidden="true">
+        <defs>
+          <radialGradient id="g" cx="40%" cy="32%" r="75%">
+            <stop offset="0" stop-color="#ff7a5a"/>
+            <stop offset=".55" stop-color="#ff2a1c"/>
+            <stop offset="1" stop-color="#c40d14"/>
+          </radialGradient>
+        </defs>
+        <path id="body" class="ln" data-step="body" pathLength="1"
+          d="M110 212 C50 162 22 122 30 88 C38 56 88 54 110 92 C132 54 182 56 190 88 C198 122 170 162 110 212 Z"/>
+        <g data-step="aorta">
+          <path class="ln" pathLength="1" d="M102 80 C95 44 110 20 136 22 C156 24 164 44 152 60"/>
+          <path class="ln" pathLength="1" d="M114 78 C111 56 121 40 134 40 C143 41 146 49 141 56"/>
+        </g>
+        <g data-step="pulm">
+          <path class="ln" pathLength="1" d="M124 74 C136 52 166 44 176 60 C182 70 174 80 164 82"/>
+          <path class="ln" pathLength="1" d="M131 82 C141 67 160 62 169 69"/>
+        </g>
+        <g data-step="cava">
+          <path class="ln" pathLength="1" d="M92 78 C86 50 70 34 54 44 C44 50 48 63 59 65"/>
+          <path class="ln" pathLength="1" d="M84 86 C76 68 63 62 57 68"/>
+        </g>
+        <g data-step="vessels">
+          <path class="ln" pathLength="1" d="M98 72 C92 56 84 52 77 56"/>
+          <path class="ln" pathLength="1" d="M120 72 C126 58 140 54 148 58"/>
+          <path class="ln inner" pathLength="1" d="M72 100 C84 136 98 166 110 198"/>
+          <path class="ln inner" pathLength="1" d="M148 100 C136 136 122 166 110 198"/>
+          <path class="ln inner" pathLength="1" d="M110 96 L110 190"/>
+        </g>
+      </svg>
+    </div>
+    <div class="say" id="say" aria-live="polite"></div>
+  </section>
+</main>
+<button class="replay" id="replay" type="button">إعادة ↻</button>
+
+<script>
+const SENTENCE = "لسه قلب المهندس فاضي دلوقتي لما تيجي سعيدة الحظ";
+const LINES = [
+  [['// ENG A7MED ASHRAF','m']],
+  [['const ','k'],['heart','v'],[' = ','p'],['new ','k'],['Heart','c'],['();','p']],
+  [['heart','v'],['.','p'],['drawBody','f'],['();','p']],
+  [['heart','v'],['.','p'],['drawAorta','f'],['();','p']],
+  [['heart','v'],['.','p'],['drawPulmonaryArtery','f'],['();','p']],
+  [['heart','v'],['.','p'],['drawVenaCava','f'],['();','p']],
+  [['heart','v'],['.','p'],['drawVessels','f'],['();','p']],
+  [['heart','v'],['.','p'],['fill','f'],['(','p'],["'red'",'s'],[');','p']],
+  [['heart','v'],['.','p'],['beat','f'],['();','p']],
+  [['say','f'],['(','p'],["'" + SENTENCE + "'",'s ar'],[');','p']]
+];
+const panel = document.getElementById('panel');
+const hb = document.getElementById('hb');
+const sayEl = document.getElementById('say');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let token = 0;
+
+function drawStep(name){
+  document.querySelectorAll('[data-step="'+name+'"]').forEach(el=>{
+    const paths = el.tagName === 'path' ? [el] : el.querySelectorAll('path');
+    paths.forEach(p => p.classList.add('go'));
+  });
+}
+const ACTIONS = [
+  null,
+  null,
+  () => drawStep('body'),
+  () => drawStep('aorta'),
+  () => drawStep('pulm'),
+  () => drawStep('cava'),
+  () => drawStep('vessels'),
+  () => hb.classList.add('filled'),
+  () => hb.classList.add('beat'),
+  null
+];
+
+function reset(){
+  panel.innerHTML = '';
+  hb.className = 'heartbox';
+  document.querySelectorAll('.ln').forEach(p => p.classList.remove('go'));
+  sayEl.className = 'say';
+  sayEl.innerHTML = '';
+}
+
+function showSentence(){
+  sayEl.innerHTML = '';
+  SENTENCE.split(' ').forEach((w,i)=>{
+    const s = document.createElement('span');
+    s.textContent = w;
+    s.style.transitionDelay = (i*0.22)+'s';
+    sayEl.appendChild(s);
+  });
+  void sayEl.offsetWidth;
+  sayEl.classList.add('show');
+}
+
+async function run(){
+  const my = ++token;
+  reset();
+  await sleep(700);
+  for(let i=0;i<LINES.length;i++){
+    if(my!==token) return;
+    const line = document.createElement('div');
+    line.className = 'line';
+    const cur = document.createElement('span');
+    cur.className = 'cur';
+    line.appendChild(cur);
+    panel.appendChild(line);
+    for(const [text,cls] of LINES[i]){
+      const sp = document.createElement('span');
+      sp.className = cls;
+      line.insertBefore(sp, cur);
+      for(const ch of text){
+        if(my!==token) return;
+        sp.textContent += ch;
+        await sleep(32 + Math.random()*40);
+      }
+    }
+    await sleep(260);
+    if(i < LINES.length-1) cur.remove();
+    if(ACTIONS[i]) ACTIONS[i]();
+    if(i === LINES.length-1) showSentence();
+    await sleep(i===6 ? 1500 : 650);
+  }
+}
+document.getElementById('replay').addEventListener('click', run);
+run();
+</script>
+</body>
+</html>
